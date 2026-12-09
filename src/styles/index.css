@@ -1,11 +1,25 @@
 @import "tailwindcss";
+
+/* ── MYTRIPS brand tokens ───────────────────────────────────────────────
+   Leaf green + charcoal + white, with amber kept for tiny accents only.
+   Tune these hex values against the logo and the whole site follows.      */
 @theme {
-  --color-navy: #102A43; --color-midnight: #183B56; --color-sky: #7FA9C7;
-  --color-warm: #F8F7F3; --color-sand: #D9C7A3; --color-charcoal: #252B32;
-  --font-serif: 'Fraunces', Georgia, serif;
+  --color-leaf: #3B8426;          /* primary green: buttons, links, accents */
+  --color-leaf-deep: #24581A;     /* deep green: dark sections, hover       */
+  --color-leaf-bright: #86C54B;   /* green used on dark backgrounds         */
+  --color-amber: #F2A413;         /* sparing accent (badges, small marks)   */
+  --color-charcoal: #26292B;      /* top bar, dark sections, body text      */
+  --color-paper: #FFFFFF;
+  --color-mist: #F4F5F0;          /* very light section tone                */
+  --color-line: #DFE2DA;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { margin: 0; background: var(--color-warm); color: var(--color-charcoal); font-family: var(--font-sans); overflow-x: hidden; }
-:focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; }
+body { margin: 0; background: var(--color-paper); color: var(--color-charcoal); font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-weight: 400; }
+em { font-style: italic; }
+::selection { background: var(--color-leaf); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 3px; }
+.on-dark :focus-visible, header :focus-visible { outline-color: var(--color-leaf-bright); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

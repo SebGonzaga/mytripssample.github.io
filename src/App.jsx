@@ -8,7 +8,7 @@ export default function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   return (
     <MotionConfig reducedMotion="user">
-      <motion.div style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-sand" aria-hidden="true" />
+      <motion.div style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-leaf-bright" aria-hidden="true" />
       <Navbar /><main><Home /></main><Footer />
     </MotionConfig>
   )
