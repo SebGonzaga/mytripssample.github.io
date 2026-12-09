@@ -1,0 +1,7 @@
+.zoom img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.zoom:hover img { transform: scale(1.07); }
+.hide-scroll { scrollbar-width: none; }
+.hide-scroll::-webkit-scrollbar { display: none; }
+@keyframes cue { 0%,100% { transform: translateY(0); opacity: .4 } 50% { transform: translateY(8px); opacity: 1 } }
+.cue { animation: cue 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .zoom img, .cue { transition: none; animation: none; } }
