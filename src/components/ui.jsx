@@ -4,7 +4,7 @@ import { fadeUp, view } from '../animations/motionVariants'
 
 // Image with a quiet fallback so a missing remote file never shows a broken icon
 export const SafeImg = ({ src, alt = '', className = '', ...r }) => (
-  <img src={src} alt={alt} loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} className={`bg-midnight ${className}`} {...r} />
+  <img src={src} alt={alt} loading="lazy" onError={(e) => { e.currentTarget.style.opacity = '0' }} className={`bg-gradient-to-br from-midnight to-navy ${className}`} {...r} />
 )
 export const Reveal = ({ children, className = '', as = 'div', ...r }) => {
   const C = motion[as]

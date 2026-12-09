@@ -13,10 +13,13 @@ export default function Hero() {
   const root = useRef(null), bg = useRef(null)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      gsap.to(bg.current, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
-    }, root)
-    return () => ctx.revert()
+    let ctx
+    try {
+      ctx = gsap.context(() => {
+        gsap.to(bg.current, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+      }, root)
+    } catch (e) { console.warn('Parallax disabled', e) }
+    return () => ctx && ctx.revert()
   }, [])
   return (
     <section id="home" ref={root} className="relative flex min-h-[100svh] items-end overflow-hidden bg-navy">
