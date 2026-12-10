@@ -12,7 +12,7 @@ const lines = [<>Explore, experience</>, <>and <em>enjoy</em> the world.</>]
 // the slideshow uses the destination photographs already in the site data, captioned with their real names
 const SLIDES = DOMESTIC.map((d) => ({ src: d.img, place: d.name }))
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const root = useRef(null), bg = useRef(null)
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
@@ -31,15 +31,15 @@ export default function Hero() {
 
   useEffect(() => { SLIDES.slice(0, 3).forEach((s) => { const m = new Image(); m.src = hqOf(s.src) }) }, [])
   useEffect(() => {
-    if (reduce) return
+    if (reduce || !ready) return
     const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 7000)
     return () => clearInterval(t)
-  }, [reduce])
+  }, [reduce, ready])
   useEffect(() => { setLoaded((n) => Math.max(n, i + 2)) }, [i])
 
   return (
     <section id="home" ref={root} className="on-dark relative flex min-h-[100svh] items-end overflow-hidden bg-charcoal text-white">
-      <motion.div initial={{ scale: 1.12, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.8, ease }} className="absolute inset-0">
+      <motion.div initial={{ scale: 1.12, opacity: 0 }} animate={ready ? { scale: 1, opacity: 1 } : {}} transition={{ duration: 1.8, ease }} className="absolute inset-0">
         <div ref={bg} className="absolute inset-x-0 -top-[8%] h-[116%]">
           {SLIDES.map((s, k) => k < loaded && (
             <div key={s.src} aria-hidden={k !== i} className="absolute inset-0 transition-opacity duration-[1600ms]" style={{ opacity: k === i ? 1 : 0, zIndex: k === i ? 2 : 1, transitionDelay: k === i ? '0ms' : '1600ms' }}>
@@ -52,7 +52,7 @@ export default function Hero() {
       </motion.div>
 
       <div className="relative z-10 mx-auto w-full max-w-[84rem] px-5 md:px-10 pb-14 md:pb-20 pt-44">
-        <motion.div variants={stagger(0.12, 0.5)} initial="hidden" animate="show">
+        <motion.div variants={stagger(0.12, 0.5)} initial="hidden" animate={ready ? 'show' : 'hidden'}>
           <h1 className="font-serif text-[clamp(3.25rem,10.5vw,10.5rem)] leading-[0.9] tracking-[-0.01em]">
             {lines.map((l, k) => <span key={k} className="block overflow-hidden pb-[0.08em]"><motion.span variants={maskLine} className="block">{l}</motion.span></span>)}
           </h1>

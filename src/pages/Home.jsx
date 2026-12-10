@@ -10,9 +10,9 @@ import VisaServices from '../components/VisaServices'
 import WhyChooseUs from '../components/WhyChooseUs'
 import Testimonials from '../components/Testimonials'
 
-export default function Home() {
+export default function Home({ ready = true }) {
   return (<>
-    <Hero /><BookingPanel /><About /><DomesticTours /><InternationalTours /><Destinations />
+    <Hero ready={ready} /><BookingPanel /><About /><DomesticTours /><InternationalTours /><Destinations />
     <GroupDepartures /><Services /><VisaServices /><WhyChooseUs /><Testimonials />
   </>)
 }
