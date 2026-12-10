@@ -21,8 +21,7 @@ export default function Navbar() {
     <header onMouseLeave={() => setMega(null)} className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,border-color] duration-500 border-b ${solid ? 'bg-paper/95 backdrop-blur-md text-charcoal border-line' : 'bg-transparent text-white border-transparent'}`}>
       <nav className="mx-auto flex h-20 max-w-[84rem] items-center justify-between px-5 md:px-10" aria-label="Main">
         <a href="#home" className="flex items-center gap-3" onClick={() => { setDrawer(false); setMega(null) }}>
-          {/* white mark over the photograph, full colour once the bar turns white */}
-          <img src={BIZ.logo} alt="MYTRIPS Travel and Tours" className={`h-11 w-auto transition duration-500 ${solid ? '' : 'brightness-0 invert'}`} />
+          <img src={BIZ.logo} alt="MYTRIPS Travel and Tours" width="56" height="56" className={`h-14 w-14 rounded-full transition-shadow duration-500 ${solid ? '' : 'shadow-lg shadow-black/30'}`} />
         </a>
         <ul className="hidden lg:flex items-center gap-8 text-sm">
           {NAV.map((n) => n.groups ? (

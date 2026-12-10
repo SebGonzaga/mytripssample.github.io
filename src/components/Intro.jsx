@@ -10,7 +10,6 @@ const clamp = (v) => Math.max(0, Math.min(1, v))
 export default function Intro({ onLift, onDone }) {
   const [size] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
   const [lift, setLift] = useState(false)
-  const [tag, setTag] = useState(false)
   const route = useRef(null), trail = useRef(null), plane = useRef(null), logo = useRef(null)
   const stop = useRef(null)
   const { w, h } = size
@@ -35,7 +34,7 @@ export default function Intro({ onLift, onDone }) {
         trail.current.style.strokeDashoffset = len - at
         logo.current.style.clipPath = `inset(-10% ${(1 - clamp((pt.x - box.left + 10) / box.width)) * 100}% -10% 0)`
       },
-      onComplete: () => { setTag(true); timer = setTimeout(finish, 1100) },
+      onComplete: () => { timer = setTimeout(finish, 900) },
     })
     stop.current = () => { c.stop(); clearTimeout(timer) }
     return () => { c.stop(); clearTimeout(timer); document.body.style.overflow = '' }
@@ -43,20 +42,17 @@ export default function Intro({ onLift, onDone }) {
   }, [])
 
   return (
-    <motion.div className="fixed inset-0 z-[100] overflow-hidden bg-charcoal text-white" initial={{ y: 0 }} animate={{ y: lift ? '-100%' : 0 }}
+    <motion.div className="fixed inset-0 z-[100] overflow-hidden bg-paper text-charcoal" initial={{ y: 0 }} animate={{ y: lift ? '-100%' : 0 }}
       transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }} onAnimationComplete={() => lift && onDone()} onClick={() => { stop.current?.(); finish() }} role="presentation">
       <svg className="absolute inset-0" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-        <path ref={route} d={d} fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="1.5" strokeDasharray="2 11" strokeLinecap="round" />
-        <path ref={trail} d={d} fill="none" stroke="var(--color-leaf-bright)" strokeWidth="2.5" strokeLinecap="round" />
-        <g ref={plane} transform={`translate(-100 ${h})`}><path d={PLANE} fill="#fff" stroke="#fff" strokeWidth="0.6" strokeLinejoin="round" /></g>
+        <path ref={route} d={d} fill="none" stroke="rgba(38,41,43,.28)" strokeWidth="1.5" strokeDasharray="2 11" strokeLinecap="round" />
+        <path ref={trail} d={d} fill="none" stroke="var(--color-leaf)" strokeWidth="2.5" strokeLinecap="round" />
+        <g ref={plane} transform={`translate(-100 ${h})`}><path d={PLANE} fill="var(--color-charcoal)" stroke="var(--color-charcoal)" strokeWidth="0.6" strokeLinejoin="round" /></g>
       </svg>
       <div className="absolute inset-0 grid place-content-center justify-items-center gap-6 px-6 text-center">
-        <img ref={logo} src={BIZ.logo} alt="MYTRIPS Travel and Tours" className="h-20 w-auto max-w-[80vw] brightness-0 invert md:h-28" style={{ clipPath: 'inset(-10% 100% -10% 0)' }} />
-        <motion.p initial={{ opacity: 0, y: 12 }} animate={tag ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="text-[0.7rem] font-medium uppercase tracking-[0.35em] text-white/75">
-          Explore <span className="text-leaf-bright">·</span> Experience <span className="text-leaf-bright">·</span> Enjoy
-        </motion.p>
+        <img ref={logo} src={BIZ.logo} alt="MYTRIPS Travel and Tours" width="240" height="240" className="h-44 w-44 md:h-60 md:w-60" style={{ clipPath: 'inset(-10% 100% -10% 0)' }} />
       </div>
-      <button type="button" onClick={(e) => { e.stopPropagation(); stop.current?.(); finish() }} className="absolute bottom-6 right-6 min-h-11 px-3 text-xs uppercase tracking-[0.2em] text-white/55 transition-colors hover:text-white cursor-pointer">Skip</button>
+      <button type="button" onClick={(e) => { e.stopPropagation(); stop.current?.(); finish() }} className="absolute bottom-6 right-6 min-h-11 px-3 text-xs uppercase tracking-[0.2em] text-charcoal/50 transition-colors hover:text-charcoal cursor-pointer">Skip</button>
     </motion.div>
   )
 }

@@ -65,7 +65,7 @@ export const TextLink = ({ children, light, className = '', ...r }) => (
 
 export const Eyebrow = ({ children, light, className = '' }) => (
   <p className={`flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.22em] ${light ? 'text-white/75' : 'text-charcoal/60'} ${className}`}>
-    <span className={`h-px w-8 ${light ? 'bg-leaf-bright' : 'bg-leaf'}`} />{children}
+    <span className={`h-px w-8 ${light ? 'bg-sun' : 'bg-leaf'}`} />{children}
   </p>
 )
 

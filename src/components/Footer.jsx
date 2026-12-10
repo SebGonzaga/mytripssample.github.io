@@ -13,7 +13,7 @@ export default function Footer() {
         </div>
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1">
-            <img src={BIZ.logo} alt="MYTRIPS Travel and Tours" className="h-16 w-auto brightness-0 invert" />
+            <img src={BIZ.logo} alt="MYTRIPS Travel and Tours" width="96" height="96" className="h-24 w-24 rounded-full" />
             <p className="mt-5 text-sm leading-relaxed">Founded in {BIZ.founded}. Explore, Experience and Enjoy.</p>
           </div>
           <div><p className={col}>Quick links</p><ul className="space-y-2 text-sm">{NAV.filter((n) => n.href).map((n) => <li key={n.label}><a className="transition-colors hover:text-white" href={n.href}>{n.label}</a></li>)}<li><a className="transition-colors hover:text-white" href="#destinations">Destinations</a></li></ul></div>

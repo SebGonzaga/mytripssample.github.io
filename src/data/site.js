@@ -1,8 +1,12 @@
+// Drop your official files into src/assets as logo.png (or .svg/.webp) and favicon.png; they are embedded in the build.
+const find = (m) => Object.values(m)[0]
+export const LOCAL_LOGO = find(import.meta.glob('../assets/logo.{png,svg,webp,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }))
+export const LOCAL_FAVICON = find(import.meta.glob('../assets/favicon.{png,svg,webp,ico,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }))
 const U = 'https://mytripstravelandtours.com/wp-content/uploads/'
 export const img = (p) => U + p
 export const BIZ = {
   name: 'MYTRIPS Travel and Tours', founded: 2015, customers: 18000, // customers figure as shown on the current website
-  logo: U + '2024/09/cropped-mttt-logo.png',
+  logo: LOCAL_LOGO || U + '2024/09/cropped-mttt-logo.png',
   phones: ['0999 995 4234', '0945 263 5596', '0947 492 0391'],
   emails: ['info@mytripstravelandtours.com', 'bookings@mytripstravelandtours.com', 'visa@mytripstravelandtours.com'],
   // TODO: confirm this number is registered on WhatsApp (international format, no +)
